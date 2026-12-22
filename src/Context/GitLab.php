@@ -152,7 +152,7 @@ class GitLab extends AbstractRemote
 			return FALSE;
 		}
 
-		$main_file_url = $this->get_endpoint( "/repository/files/{$this->local->remote_file}/raw?ref={$release->tag_name}" );
+		$main_file_url = $this->get_endpoint( "/repository/files/{$this->local->remote_file}/raw?ref=" . rawurlencode( $release->tag_name ) );
 
 		$ext = pathinfo( $this->local->remote_file, PATHINFO_EXTENSION );
 
@@ -194,7 +194,7 @@ class GitLab extends AbstractRemote
 			return $this->readme = FALSE;
 		}
 
-		$readme_url = $this->get_endpoint( "/repository/files/README.md/raw?ref={$release->tag_name}" );
+		$readme_url = $this->get_endpoint( "/repository/files/README.md/raw?ref=" . rawurlencode( $release->tag_name ) );
 
 		if ( empty( $readme = $this->get_request( $readme_url, 'md' ) ) ) {
 			return $this->readme = FALSE;

@@ -146,7 +146,7 @@ class GitHub extends AbstractRemote
 			return FALSE;
 		}
 
-		$main_file_url = $this->get_endpoint( "/contents/{$this->local->remote_file}?ref={$release->tag_name}" );
+		$main_file_url = $this->get_endpoint( "/contents/{$this->local->remote_file}?ref=" . rawurlencode( $release->tag_name ) );
 
 		$ext = pathinfo( $this->local->remote_file, PATHINFO_EXTENSION );
 
@@ -186,7 +186,7 @@ class GitHub extends AbstractRemote
 			return $this->readme = FALSE;
 		}
 
-		$readme_url = $this->get_endpoint( "/readme?ref={$release->tag_name}" );
+		$readme_url = $this->get_endpoint( "/readme?ref=" . rawurlencode( $release->tag_name ) );
 
 		if ( empty( $content = $this->get_request( $readme_url ) ) ) {
 			return $this->readme = FALSE;
